@@ -1,0 +1,27 @@
+{
+  "kind": "recheck-receipt-bundle",
+  "v": 1,
+  "exportedAt": "2026-12-08T05:26:10.237Z",
+  "device": {
+    "id": "dev-leader-a",
+    "name": "队长值班台（A机）",
+    "role": "leader"
+  },
+  "note": "同一批回执重交",
+  "receipts": [
+    {
+      "receiptId": "RCP-BATCH-RESUB-BATCH-RC-20260822-01-dev-mxe9aos8-10c126dfe630-1",
+      "kind": "batch-receipt",
+      "at": "2026-12-08T05:26:10.232Z",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机",
+      "batchId": "BATCH-RC-20260822-01",
+      "itemCodes": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "note": "两部手机重交同一批回执"
+    }
+  ]
+}

@@ -151,3 +151,66 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+
+/* 风险复查分拨入口卡片（移动值班台首页） */
+.rc-entry-card {
+  background: linear-gradient(135deg, #166554 0%, #1d7a63 100%);
+  border: 0;
+  padding: 0;
+  margin: 16px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(22, 101, 84, 0.22);
+}
+.rc-entry-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(16px, 4vw, 22px);
+  color: #fff;
+  text-decoration: none;
+  min-height: 72px;
+}
+.rc-entry-link:focus-visible {
+  outline: 3px solid #ffd9a8;
+  outline-offset: -3px;
+}
+.rc-entry-badge {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.rc-entry-text {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+.rc-entry-text strong {
+  font-size: clamp(16px, 4vw, 19px);
+  line-height: 1.35;
+}
+.rc-entry-text small {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.rc-entry-arrow {
+  flex: 0 0 auto;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .rc-entry-link {
+    flex-wrap: wrap;
+  }
+  .rc-entry-arrow {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#166554">
+<title>风险复查分拨 · 移动值班台</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./desk.css">
+<link rel="stylesheet" href="./recheck.css">
+</head>
+<body>
+<main class="recheck-page" data-page="recheck">
+  <header class="rc-header">
+    <a class="back-link" href="./index.html" data-testid="back-to-desk">← 返回现场观察</a>
+    <div class="rc-title-row">
+      <div>
+        <h1>汛期风险复查分拨</h1>
+        <p>按河段挑选点位，向队员分拨复查；每个点位保留队员、险情来源与接班进度，双机回执可核对。</p>
+      </div>
+      <button id="device-toggle" class="secondary rc-device-chip" type="button" data-testid="device-toggle" aria-expanded="false">
+        <span id="device-name">本机</span>
+        <small id="device-id">未识别设备</small>
+      </button>
+    </div>
+    <div id="device-panel" class="device-panel" hidden>
+      <label>设备名称
+        <input id="device-name-input" maxlength="40" autocomplete="off" placeholder="例如：队长值班台（A机）">
+      </label>
+      <label>本机角色
+        <select id="device-role">
+          <option value="leader">队长 / 值班台（分拨、恢复、核对）</option>
+          <option value="member">队员手机（领取、预览、提交复查）</option>
+        </select>
+      </label>
+      <div class="controls">
+        <button id="device-save" type="button" data-testid="device-save">保存设备身份</button>
+        <button id="device-reset-id" class="secondary" type="button">重新生成设备号</button>
+      </div>
+      <small class="hint">两部手机各自保存本机数据，通过「回执包 / 接班清单」文件或粘贴文本交换确认，重复回执按回执号幂等合并。</small>
+    </div>
+  </header>
+
+  <output id="status" aria-live="polite"></output>
+
+  <!-- ① 按河段挑选点位并分拨 -->
+  <section class="rc-section" data-testid="segment-section">
+    <h2>① 按河段挑选点位</h2>
+    <p class="section-desc">先选河段调整优先级，再勾选该河段下的点位；每个点位的队员与险情来源随分拨一起保留。</p>
+    <div id="segment-list" class="segment-list" data-testid="segment-list"></div>
+
+    <div class="picker-head">
+      <h3>点位挑选与分拨</h3>
+      <div class="controls">
+        <label class="inline-check"><input type="checkbox" id="check-all"> 全选当前列表</label>
+        <button id="dispatch-selected" type="button" data-testid="dispatch-selected">分拨选中点位（同批）</button>
+      </div>
+    </div>
+    <div id="point-picker" class="point-picker" data-testid="point-picker"></div>
+
+    <div class="controls rc-scenario-row">
+      <button id="seed-scenario" class="secondary" type="button" data-testid="seed-scenario">载入 P1/P2/P3 标准演练场景（队长机）</button>
+      <button id="reset-all" class="ghost-danger" type="button" data-testid="reset-all">清空本机数据</button>
+    </div>
+  </section>
+
+  <!-- ② 同批接班复查清单 -->
+  <section class="rc-section" data-testid="batch-section">
+    <h2>② 接班复查清单（同批 P1 / P2 / P3）</h2>
+    <div id="batch-meta" class="batch-meta" data-testid="batch-meta">尚未安排同批清单。可在上方挑选点位后分拨，或一键载入标准场景。</div>
+
+    <div class="toolbar" data-testid="exchange-toolbar">
+      <button id="restore-handover" class="secondary" type="button" data-testid="restore-handover">恢复接班清单</button>
+      <button id="export-handover" class="secondary" type="button" data-testid="export-handover">导出接班清单</button>
+      <button id="resubmit-batch" type="button" data-testid="resubmit-batch">重交同一批回执</button>
+      <button id="export-bundle" class="secondary" type="button" data-testid="export-bundle">导出本机回执包</button>
+      <button id="import-bundle-btn" class="secondary" type="button" data-testid="import-bundle-btn">导入回执包 / 清单</button>
+      <input type="file" id="bundle-file" accept=".json,application/json" hidden data-testid="bundle-file">
+    </div>
+    <details class="paste-box">
+      <summary>或粘贴回执 JSON 文本导入（两部手机交换用）</summary>
+      <textarea id="bundle-paste" rows="5" placeholder='粘贴回执包、接班清单或单条回执 JSON…' data-testid="bundle-paste"></textarea>
+      <div class="controls">
+        <button id="import-paste" type="button" data-testid="import-paste">导入粘贴内容</button>
+      </div>
+    </details>
+
+    <div id="task-list" class="task-list" data-testid="task-list"></div>
+  </section>
+
+  <!-- ③ 核对 -->
+  <section class="rc-section rc-audit" data-testid="audit-section">
+    <h2>③ 双机回执核对</h2>
+    <p class="section-desc">核对队员实际走哪些点、谁保留复查责任，以及每点采用的风险依据。</p>
+    <div id="audit-summary" class="audit-summary" data-testid="audit-summary"></div>
+    <div id="audit-checks" class="audit-checks" data-testid="audit-checks"></div>
+    <div class="table-scroll">
+      <table class="audit-table" data-testid="audit-table">
+        <thead>
+          <tr>
+            <th>点位</th>
+            <th>河段 / 优先级</th>
+            <th>队员</th>
+            <th>接班进度</th>
+            <th>实际走点</th>
+            <th>复查责任</th>
+            <th>每点风险依据（险情来源）</th>
+          </tr>
+        </thead>
+        <tbody id="audit-tbody"></tbody>
+      </table>
+    </div>
+    <h3>队员走点与责任汇总</h3>
+    <div id="member-walks" class="member-walks" data-testid="member-walks"></div>
+    <h3>回执台账</h3>
+    <div id="receipt-ledger" class="receipt-ledger" data-testid="receipt-ledger"></div>
+    <details class="json-report">
+      <summary>机器核对报告 JSON</summary>
+      <pre id="recheck-report" data-testid="recheck-report"></pre>
+    </details>
+  </section>
+
+  <footer class="rc-footer">
+    <span>数据仅存本机浏览器（localStorage 键 <code>flood-control-patrol:recheck-desk:v1</code>），按设备保留；回执交换不经过服务器。</span>
+    <a href="./index.html">回到现场观察本</a>
+  </footer>
+</main>
+<script type="module" src="./recheck.js"></script>
+</body>
+</html>

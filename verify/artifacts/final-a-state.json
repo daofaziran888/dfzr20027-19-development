@@ -1,0 +1,1062 @@
+{
+  "v": 1,
+  "device": {
+    "id": "dev-leader-a",
+    "name": "队长值班台（A机）",
+    "role": "leader"
+  },
+  "createdAt": "2026-12-08T05:26:08.889Z",
+  "updatedAt": "2026-12-08T05:26:17.647Z",
+  "segments": [
+    {
+      "id": "RIVER-DH",
+      "name": "东湖支流",
+      "riskLevel": "高",
+      "defaultPriority": 2,
+      "pointCodes": [
+        "P2"
+      ],
+      "note": "东湖排涝站所在支流，排涝设备集中",
+      "priority": 1
+    },
+    {
+      "id": "RIVER-BJ",
+      "name": "北江干流城区段",
+      "riskLevel": "高",
+      "defaultPriority": 1,
+      "pointCodes": [
+        "P1"
+      ],
+      "note": "关键堤防段，汛期加密至每 4 小时",
+      "priority": 2
+    },
+    {
+      "id": "RIVER-XC",
+      "name": "新城区排洪渠",
+      "riskLevel": "中",
+      "defaultPriority": 3,
+      "pointCodes": [
+        "P3"
+      ],
+      "note": "新建排洪渠与新建泵站，待完善责任人",
+      "priority": 3
+    }
+  ],
+  "catalog": [
+    {
+      "code": "P1",
+      "pointCode": "PT-BJ-01",
+      "name": "北江大桥下游左岸",
+      "segmentId": "RIVER-BJ",
+      "riskLevel": "高",
+      "defaultMember": "何涛",
+      "frequency": "每日（汛期每 4 小时）",
+      "hazardSources": [
+        {
+          "ref": "WARN-20260821-01",
+          "kind": "气象预警",
+          "title": "暴雨橙色预警（II级/严重）",
+          "detail": "2026-08-21 08:00 发布，影响城区、北江沿岸，预计降水 100-150mm/6h，已启动 III 级防汛响应。",
+          "basis": "橙色暴雨预警覆盖北江沿岸，关键点位须按最高频次开展风险复查。"
+        },
+        {
+          "ref": "PATROL-20260821-DRAFT",
+          "kind": "巡检记录",
+          "title": "北江大桥水位上涨观察（离线草稿）",
+          "detail": "何涛 2026-08-21 18:00 记录：水位上涨，需增加沙袋储备；点位备注“关键点位，汛期加密至每4小时”。",
+          "basis": "现场巡检记录到水位上涨与沙袋需求，构成 P1 复查的直接险情来源。"
+        }
+      ],
+      "member": "何涛"
+    },
+    {
+      "code": "P2",
+      "pointCode": "PT-DH-03",
+      "name": "东湖排涝站",
+      "segmentId": "RIVER-DH",
+      "riskLevel": "高",
+      "defaultMember": "陈水根",
+      "frequency": "每日两次",
+      "hazardSources": [
+        {
+          "ref": "DAMAGE-20260802-02",
+          "kind": "缺损登记",
+          "title": "潜水排污泵 PU-003 轴承损坏停机",
+          "detail": "IS150-125 单级离心泵（22kW）轴承损坏、已停用，缺损登记处理状态“维修估价中”。",
+          "basis": "排涝站主泵故障属高风险险情，必须复查备用泵与整条支流排涝能力。"
+        },
+        {
+          "ref": "PATROL-20260819-02",
+          "kind": "异常巡检",
+          "title": "东湖排涝站水泵停机（异常记录）",
+          "detail": "陈水根 2026-08-19 巡检：PU-003 水泵轴承异响、已停用，现场照片 5 张，状态 abnormal。",
+          "basis": "异常巡检确认设备停机，P2 被列为高风险复查点。"
+        }
+      ],
+      "member": "陈水根"
+    },
+    {
+      "code": "P3",
+      "pointCode": "PT-XC-05",
+      "name": "新城区泵站",
+      "segmentId": "RIVER-XC",
+      "riskLevel": "中",
+      "defaultMember": "周小军",
+      "frequency": "每周一次",
+      "hazardSources": [
+        {
+          "ref": "DRAFT-20260820-01",
+          "kind": "离线草稿",
+          "title": "新城区泵站装备检查结果（离线草稿）",
+          "detail": "2026-08-20 15:30 离线采集、待网络恢复同步；检查点位备注“新建点位，待分配责任人”。",
+          "basis": "新建点位首次汛期复查，需核实装备状态、排涝工况与责任人到位情况。"
+        }
+      ],
+      "member": "周小军"
+    }
+  ],
+  "batch": {
+    "id": "BATCH-RC-20260822-01",
+    "label": "8月22日汛期风险复查同批（P1/P2/P3）",
+    "shift": "白班 8:00-20:00",
+    "createdAt": "2026-08-22T07:30:00+08:00",
+    "operator": "值班队长",
+    "itemCodes": [
+      "P1",
+      "P2",
+      "P3"
+    ]
+  },
+  "tasks": {
+    "P1": {
+      "code": "P1",
+      "pointCode": "PT-BJ-01",
+      "name": "北江大桥下游左岸",
+      "segmentId": "RIVER-BJ",
+      "riskLevel": "高",
+      "frequency": "每日（汛期每 4 小时）",
+      "member": {
+        "name": "何涛"
+      },
+      "hazardSources": [
+        {
+          "ref": "WARN-20260821-01",
+          "kind": "气象预警",
+          "title": "暴雨橙色预警（II级/严重）",
+          "detail": "2026-08-21 08:00 发布，影响城区、北江沿岸，预计降水 100-150mm/6h，已启动 III 级防汛响应。",
+          "basis": "橙色暴雨预警覆盖北江沿岸，关键点位须按最高频次开展风险复查。"
+        },
+        {
+          "ref": "PATROL-20260821-DRAFT",
+          "kind": "巡检记录",
+          "title": "北江大桥水位上涨观察（离线草稿）",
+          "detail": "何涛 2026-08-21 18:00 记录：水位上涨，需增加沙袋储备；点位备注“关键点位，汛期加密至每4小时”。",
+          "basis": "现场巡检记录到水位上涨与沙袋需求，构成 P1 复查的直接险情来源。"
+        }
+      ],
+      "progress": "已核收",
+      "dispatched": true,
+      "dispatchModes": [
+        "batch"
+      ],
+      "lastDispatch": {
+        "at": "2026-08-22T07:35:00+08:00",
+        "by": "值班队长",
+        "deviceId": "dev-leader-a",
+        "mode": "batch",
+        "receiptId": "RCP-DISP-P1-BATCH-01"
+      },
+      "previewCount": 0,
+      "previews": [],
+      "claim": {
+        "receiptId": "RCP-CLAIM-P1-OLD-01",
+        "member": "何涛",
+        "deviceId": "dev-hetao-oldphone",
+        "at": "2026-08-21T15:20:00+08:00",
+        "channel": "旧班领取确认",
+        "note": ""
+      },
+      "walk": {
+        "receiptId": "RCP-WALK-P1-OLD-01",
+        "member": "何涛",
+        "deviceId": "dev-hetao-oldphone",
+        "at": "2026-08-21T16:05:00+08:00",
+        "findings": "北江大桥下游左岸水位较前日回落约0.3米；沙袋完好率97%，备用泵试机正常；堤身无管涌、无渗漏。",
+        "location": "113.50000,24.30000（±12 米）"
+      },
+      "accept": {
+        "receiptId": "RCP-ACCEPT-P1-OLD-01",
+        "by": "旧班值班长",
+        "shift": "8月21日白班",
+        "at": "2026-08-21T16:40:00+08:00",
+        "note": "P1 风险复查已按旧班核收：确认何涛到场走点，风险依据为暴雨橙色预警与北江水位上涨记录。"
+      },
+      "chain": [
+        {
+          "at": "2026-08-22T07:30:00+08:00",
+          "type": "arrange",
+          "by": "值班队长",
+          "deviceId": "dev-leader-a",
+          "receiptId": "RCP-ARRANGE-BATCH-01",
+          "text": "同批安排纳入清单（8月22日汛期风险复查同批（P1/P2/P3））"
+        },
+        {
+          "at": "2026-08-22T07:35:00+08:00",
+          "type": "dispatch",
+          "by": "值班队长",
+          "deviceId": "dev-leader-a",
+          "mode": "batch",
+          "member": "何涛",
+          "receiptId": "RCP-DISP-P1-BATCH-01",
+          "text": "随同批分拨发出"
+        },
+        {
+          "at": "2026-08-21T15:20:00+08:00",
+          "type": "claim",
+          "by": "何涛",
+          "deviceId": "dev-hetao-oldphone",
+          "member": "何涛",
+          "receiptId": "RCP-CLAIM-P1-OLD-01",
+          "text": "队员发出领取确认（真领）"
+        },
+        {
+          "at": "2026-08-21T16:05:00+08:00",
+          "type": "walk",
+          "by": "何涛",
+          "deviceId": "dev-hetao-oldphone",
+          "member": "何涛",
+          "receiptId": "RCP-WALK-P1-OLD-01",
+          "text": "队员到场完成风险复查并提交回执（实际走点）"
+        },
+        {
+          "at": "2026-08-21T16:40:00+08:00",
+          "type": "accept",
+          "by": "旧班值班长",
+          "shift": "8月21日白班",
+          "receiptId": "RCP-ACCEPT-P1-OLD-01",
+          "text": "8月21日白班 核收确认"
+        }
+      ]
+    },
+    "P2": {
+      "code": "P2",
+      "pointCode": "PT-DH-03",
+      "name": "东湖排涝站",
+      "segmentId": "RIVER-DH",
+      "riskLevel": "高",
+      "frequency": "每日两次",
+      "member": {
+        "name": "陈水根"
+      },
+      "hazardSources": [
+        {
+          "ref": "DAMAGE-20260802-02",
+          "kind": "缺损登记",
+          "title": "潜水排污泵 PU-003 轴承损坏停机",
+          "detail": "IS150-125 单级离心泵（22kW）轴承损坏、已停用，缺损登记处理状态“维修估价中”。",
+          "basis": "排涝站主泵故障属高风险险情，必须复查备用泵与整条支流排涝能力。"
+        },
+        {
+          "ref": "PATROL-20260819-02",
+          "kind": "异常巡检",
+          "title": "东湖排涝站水泵停机（异常记录）",
+          "detail": "陈水根 2026-08-19 巡检：PU-003 水泵轴承异响、已停用，现场照片 5 张，状态 abnormal。",
+          "basis": "异常巡检确认设备停机，P2 被列为高风险复查点。"
+        }
+      ],
+      "progress": "已领取",
+      "dispatched": true,
+      "dispatchModes": [
+        "batch"
+      ],
+      "lastDispatch": {
+        "at": "2026-08-22T07:35:00+08:00",
+        "by": "值班队长",
+        "deviceId": "dev-leader-a",
+        "mode": "batch",
+        "receiptId": "RCP-DISP-P2-BATCH-01"
+      },
+      "previewCount": 0,
+      "previews": [],
+      "claim": {
+        "receiptId": "RCP-CLAIM-mxe9asks-47620a6692c1",
+        "member": "陈水根",
+        "deviceId": "dev-member-b",
+        "at": "2026-12-08T05:26:13.804Z",
+        "channel": "确认领取",
+        "note": ""
+      },
+      "walk": null,
+      "accept": null,
+      "chain": [
+        {
+          "at": "2026-08-22T07:30:00+08:00",
+          "type": "arrange",
+          "by": "值班队长",
+          "deviceId": "dev-leader-a",
+          "receiptId": "RCP-ARRANGE-BATCH-01",
+          "text": "同批安排纳入清单（8月22日汛期风险复查同批（P1/P2/P3））"
+        },
+        {
+          "at": "2026-08-22T07:35:00+08:00",
+          "type": "dispatch",
+          "by": "值班队长",
+          "deviceId": "dev-leader-a",
+          "mode": "batch",
+          "member": "陈水根",
+          "receiptId": "RCP-DISP-P2-BATCH-01",
+          "text": "随同批分拨发出"
+        },
+        {
+          "at": "2026-08-22T10:05:00+08:00",
+          "type": "priority",
+          "by": "值班队长",
+          "receiptId": "RCP-PRIO-RIVER-DH-01",
+          "text": "河段优先级调整为第 1 位（风险依据不变）"
+        },
+        {
+          "at": "2026-12-08T05:26:09.230Z",
+          "type": "priority",
+          "by": "本机值班手机",
+          "receiptId": "RCP-PRIO-mxe9ap1q-36ff3f24a575",
+          "text": "河段优先级调整为第 2 位（风险依据不变）"
+        },
+        {
+          "at": "2026-12-08T05:26:09.584Z",
+          "type": "priority",
+          "by": "本机值班手机",
+          "receiptId": "RCP-PRIO-mxe9apbk-a5550366e624",
+          "text": "河段优先级调整为第 1 位（风险依据不变）"
+        },
+        {
+          "at": "2026-12-08T05:26:13.804Z",
+          "type": "claim",
+          "by": "陈水根手机（B机）",
+          "deviceId": "dev-member-b",
+          "member": "陈水根",
+          "receiptId": "RCP-CLAIM-mxe9asks-47620a6692c1",
+          "text": "队员发出领取确认（真领）"
+        }
+      ]
+    },
+    "P3": {
+      "code": "P3",
+      "pointCode": "PT-XC-05",
+      "name": "新城区泵站",
+      "segmentId": "RIVER-XC",
+      "riskLevel": "中",
+      "frequency": "每周一次",
+      "member": {
+        "name": "周小军"
+      },
+      "hazardSources": [
+        {
+          "ref": "DRAFT-20260820-01",
+          "kind": "离线草稿",
+          "title": "新城区泵站装备检查结果（离线草稿）",
+          "detail": "2026-08-20 15:30 离线采集、待网络恢复同步；检查点位备注“新建点位，待分配责任人”。",
+          "basis": "新建点位首次汛期复查，需核实装备状态、排涝工况与责任人到位情况。"
+        }
+      ],
+      "progress": "待接",
+      "dispatched": true,
+      "dispatchModes": [
+        "batch"
+      ],
+      "lastDispatch": {
+        "at": "2026-08-22T07:35:00+08:00",
+        "by": "值班队长",
+        "deviceId": "dev-leader-a",
+        "mode": "batch",
+        "receiptId": "RCP-DISP-P3-BATCH-01"
+      },
+      "previewCount": 0,
+      "previews": [],
+      "claim": null,
+      "walk": null,
+      "accept": null,
+      "chain": [
+        {
+          "at": "2026-08-22T07:30:00+08:00",
+          "type": "arrange",
+          "by": "值班队长",
+          "deviceId": "dev-leader-a",
+          "receiptId": "RCP-ARRANGE-BATCH-01",
+          "text": "同批安排纳入清单（8月22日汛期风险复查同批（P1/P2/P3））"
+        },
+        {
+          "at": "2026-08-22T07:35:00+08:00",
+          "type": "dispatch",
+          "by": "值班队长",
+          "deviceId": "dev-leader-a",
+          "mode": "batch",
+          "member": "周小军",
+          "receiptId": "RCP-DISP-P3-BATCH-01",
+          "text": "随同批分拨发出"
+        }
+      ]
+    }
+  },
+  "receipts": {
+    "RCP-ARRANGE-BATCH-01": {
+      "receiptId": "RCP-ARRANGE-BATCH-01",
+      "kind": "batch-arrange",
+      "at": "2026-08-22T07:30:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "batchId": "BATCH-RC-20260822-01",
+      "label": "8月22日汛期风险复查同批（P1/P2/P3）",
+      "shift": "白班 8:00-20:00",
+      "items": [
+        {
+          "code": "P1",
+          "pointCode": "PT-BJ-01",
+          "name": "北江大桥下游左岸",
+          "segmentId": "RIVER-BJ",
+          "riskLevel": "高",
+          "member": "何涛",
+          "hazardSources": [
+            {
+              "ref": "WARN-20260821-01",
+              "kind": "气象预警",
+              "title": "暴雨橙色预警（II级/严重）",
+              "detail": "2026-08-21 08:00 发布，影响城区、北江沿岸，预计降水 100-150mm/6h，已启动 III 级防汛响应。",
+              "basis": "橙色暴雨预警覆盖北江沿岸，关键点位须按最高频次开展风险复查。"
+            },
+            {
+              "ref": "PATROL-20260821-DRAFT",
+              "kind": "巡检记录",
+              "title": "北江大桥水位上涨观察（离线草稿）",
+              "detail": "何涛 2026-08-21 18:00 记录：水位上涨，需增加沙袋储备；点位备注“关键点位，汛期加密至每4小时”。",
+              "basis": "现场巡检记录到水位上涨与沙袋需求，构成 P1 复查的直接险情来源。"
+            }
+          ]
+        },
+        {
+          "code": "P2",
+          "pointCode": "PT-DH-03",
+          "name": "东湖排涝站",
+          "segmentId": "RIVER-DH",
+          "riskLevel": "高",
+          "member": "陈水根",
+          "hazardSources": [
+            {
+              "ref": "DAMAGE-20260802-02",
+              "kind": "缺损登记",
+              "title": "潜水排污泵 PU-003 轴承损坏停机",
+              "detail": "IS150-125 单级离心泵（22kW）轴承损坏、已停用，缺损登记处理状态“维修估价中”。",
+              "basis": "排涝站主泵故障属高风险险情，必须复查备用泵与整条支流排涝能力。"
+            },
+            {
+              "ref": "PATROL-20260819-02",
+              "kind": "异常巡检",
+              "title": "东湖排涝站水泵停机（异常记录）",
+              "detail": "陈水根 2026-08-19 巡检：PU-003 水泵轴承异响、已停用，现场照片 5 张，状态 abnormal。",
+              "basis": "异常巡检确认设备停机，P2 被列为高风险复查点。"
+            }
+          ]
+        },
+        {
+          "code": "P3",
+          "pointCode": "PT-XC-05",
+          "name": "新城区泵站",
+          "segmentId": "RIVER-XC",
+          "riskLevel": "中",
+          "member": "周小军",
+          "hazardSources": [
+            {
+              "ref": "DRAFT-20260820-01",
+              "kind": "离线草稿",
+              "title": "新城区泵站装备检查结果（离线草稿）",
+              "detail": "2026-08-20 15:30 离线采集、待网络恢复同步；检查点位备注“新建点位，待分配责任人”。",
+              "basis": "新建点位首次汛期复查，需核实装备状态、排涝工况与责任人到位情况。"
+            }
+          ]
+        }
+      ]
+    },
+    "RCP-DISP-P1-BATCH-01": {
+      "receiptId": "RCP-DISP-P1-BATCH-01",
+      "kind": "dispatch",
+      "at": "2026-08-22T07:35:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "batchId": "BATCH-RC-20260822-01",
+      "taskCode": "P1",
+      "member": "何涛",
+      "mode": "batch"
+    },
+    "RCP-DISP-P2-BATCH-01": {
+      "receiptId": "RCP-DISP-P2-BATCH-01",
+      "kind": "dispatch",
+      "at": "2026-08-22T07:35:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "batchId": "BATCH-RC-20260822-01",
+      "taskCode": "P2",
+      "member": "陈水根",
+      "mode": "batch"
+    },
+    "RCP-DISP-P3-BATCH-01": {
+      "receiptId": "RCP-DISP-P3-BATCH-01",
+      "kind": "dispatch",
+      "at": "2026-08-22T07:35:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "batchId": "BATCH-RC-20260822-01",
+      "taskCode": "P3",
+      "member": "周小军",
+      "mode": "batch"
+    },
+    "RCP-CLAIM-P1-OLD-01": {
+      "receiptId": "RCP-CLAIM-P1-OLD-01",
+      "kind": "claim",
+      "at": "2026-08-21T15:20:00+08:00",
+      "deviceId": "dev-hetao-oldphone",
+      "operator": "何涛",
+      "batchId": "BATCH-RC-20260822-01",
+      "taskCode": "P1",
+      "member": "何涛",
+      "channel": "旧班领取确认"
+    },
+    "RCP-WALK-P1-OLD-01": {
+      "receiptId": "RCP-WALK-P1-OLD-01",
+      "kind": "walk",
+      "at": "2026-08-21T16:05:00+08:00",
+      "deviceId": "dev-hetao-oldphone",
+      "operator": "何涛",
+      "batchId": "BATCH-RC-20260822-01",
+      "taskCode": "P1",
+      "member": "何涛",
+      "findings": "北江大桥下游左岸水位较前日回落约0.3米；沙袋完好率97%，备用泵试机正常；堤身无管涌、无渗漏。",
+      "location": "113.50000,24.30000（±12 米）"
+    },
+    "RCP-ACCEPT-P1-OLD-01": {
+      "receiptId": "RCP-ACCEPT-P1-OLD-01",
+      "kind": "accept",
+      "at": "2026-08-21T16:40:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "旧班值班长",
+      "batchId": "BATCH-RC-20260822-01",
+      "taskCode": "P1",
+      "by": "旧班值班长",
+      "shift": "8月21日白班",
+      "note": "P1 风险复查已按旧班核收：确认何涛到场走点，风险依据为暴雨橙色预警与北江水位上涨记录。"
+    },
+    "RCP-PRIO-RIVER-DH-01": {
+      "receiptId": "RCP-PRIO-RIVER-DH-01",
+      "kind": "priority-change",
+      "at": "2026-08-22T10:05:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "segmentId": "RIVER-DH",
+      "direction": "up",
+      "reason": "P2 高风险复查的领取确认据称已在另一部手机发出，队长机未收到响应；先上调东湖支流优先级并准备重拨核实。"
+    },
+    "RCP-PRIO-mxe9ap1q-36ff3f24a575": {
+      "receiptId": "RCP-PRIO-mxe9ap1q-36ff3f24a575",
+      "kind": "priority-change",
+      "at": "2026-12-08T05:26:09.230Z",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机",
+      "segmentId": "RIVER-DH",
+      "direction": "down",
+      "reason": "队长根据领取响应情况调整河段复查优先级"
+    },
+    "RCP-PRIO-mxe9apbk-a5550366e624": {
+      "receiptId": "RCP-PRIO-mxe9apbk-a5550366e624",
+      "kind": "priority-change",
+      "at": "2026-12-08T05:26:09.584Z",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机",
+      "segmentId": "RIVER-DH",
+      "direction": "up",
+      "reason": "队长根据领取响应情况调整河段复查优先级"
+    },
+    "RCP-BATCH-RESUB-BATCH-RC-20260822-01-dev-mxe9aos8-10c126dfe630-1": {
+      "receiptId": "RCP-BATCH-RESUB-BATCH-RC-20260822-01-dev-mxe9aos8-10c126dfe630-1",
+      "kind": "batch-receipt",
+      "at": "2026-12-08T05:26:10.232Z",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机",
+      "batchId": "BATCH-RC-20260822-01",
+      "itemCodes": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "note": "两部手机重交同一批回执"
+    },
+    "RCP-CLAIM-mxe9asks-47620a6692c1": {
+      "receiptId": "RCP-CLAIM-mxe9asks-47620a6692c1",
+      "kind": "claim",
+      "at": "2026-12-08T05:26:13.804Z",
+      "deviceId": "dev-member-b",
+      "operator": "陈水根手机（B机）",
+      "batchId": "BATCH-RC-20260822-01",
+      "taskCode": "P2",
+      "member": "陈水根",
+      "channel": "确认领取"
+    }
+  },
+  "receiptOrder": [
+    "RCP-ARRANGE-BATCH-01",
+    "RCP-DISP-P1-BATCH-01",
+    "RCP-DISP-P2-BATCH-01",
+    "RCP-DISP-P3-BATCH-01",
+    "RCP-CLAIM-P1-OLD-01",
+    "RCP-WALK-P1-OLD-01",
+    "RCP-ACCEPT-P1-OLD-01",
+    "RCP-PRIO-RIVER-DH-01",
+    "RCP-PRIO-mxe9ap1q-36ff3f24a575",
+    "RCP-PRIO-mxe9apbk-a5550366e624",
+    "RCP-BATCH-RESUB-BATCH-RC-20260822-01-dev-mxe9aos8-10c126dfe630-1",
+    "RCP-CLAIM-mxe9asks-47620a6692c1"
+  ],
+  "events": [
+    {
+      "at": "2026-12-08T05:26:08.890Z",
+      "type": "batch-arrange",
+      "message": "同批安排 P1、P2、P3",
+      "receiptId": "RCP-ARRANGE-BATCH-01"
+    },
+    {
+      "at": "2026-12-08T05:26:08.890Z",
+      "type": "dispatch",
+      "message": "P1 已随批分拨给 何涛",
+      "receiptId": "RCP-DISP-P1-BATCH-01"
+    },
+    {
+      "at": "2026-12-08T05:26:08.890Z",
+      "type": "dispatch",
+      "message": "P2 已随批分拨给 陈水根",
+      "receiptId": "RCP-DISP-P2-BATCH-01"
+    },
+    {
+      "at": "2026-12-08T05:26:08.890Z",
+      "type": "dispatch",
+      "message": "P3 已随批分拨给 周小军",
+      "receiptId": "RCP-DISP-P3-BATCH-01"
+    },
+    {
+      "at": "2026-12-08T05:26:08.890Z",
+      "type": "claim",
+      "message": "P1 由 何涛 在 dev-hetao-oldphone 真领确认",
+      "receiptId": "RCP-CLAIM-P1-OLD-01"
+    },
+    {
+      "at": "2026-12-08T05:26:08.890Z",
+      "type": "walk",
+      "message": "P1 由 何涛 实际走点复查并提交",
+      "receiptId": "RCP-WALK-P1-OLD-01"
+    },
+    {
+      "at": "2026-12-08T05:26:08.890Z",
+      "type": "accept",
+      "message": "P1 已由 旧班值班长（8月21日白班）核收",
+      "receiptId": "RCP-ACCEPT-P1-OLD-01"
+    },
+    {
+      "at": "2026-12-08T05:26:08.891Z",
+      "type": "priority-change",
+      "message": "河段「东湖支流」优先级 2→1",
+      "receiptId": "RCP-PRIO-RIVER-DH-01"
+    },
+    {
+      "at": "2026-12-08T05:26:09.231Z",
+      "type": "priority-change",
+      "message": "河段「东湖支流」优先级 1→2",
+      "receiptId": "RCP-PRIO-mxe9ap1q-36ff3f24a575"
+    },
+    {
+      "at": "2026-12-08T05:26:09.584Z",
+      "type": "priority-change",
+      "message": "河段「东湖支流」优先级 2→1",
+      "receiptId": "RCP-PRIO-mxe9apbk-a5550366e624"
+    },
+    {
+      "at": "2026-12-08T05:26:09.921Z",
+      "type": "handover-restore",
+      "message": "恢复接班清单「8月22日接班清单（旧班移交）」：新应用回执 0 条，幂等重复 7 条，保留确认 3 条",
+      "receiptId": null
+    },
+    {
+      "at": "2026-12-08T05:26:10.233Z",
+      "type": "batch-receipt",
+      "message": "两部手机之一重交整批回执 BATCH-RC-20260822-01（RCP-BATCH-RESUB-BATCH-RC-20260822-01-dev-mxe9aos8-10c126dfe630-1）",
+      "receiptId": "RCP-BATCH-RESUB-BATCH-RC-20260822-01-dev-mxe9aos8-10c126dfe630-1"
+    },
+    {
+      "at": "2026-12-08T05:26:17.647Z",
+      "type": "claim",
+      "message": "P2 由 陈水根 在 dev-member-b 真领确认",
+      "receiptId": "RCP-CLAIM-mxe9asks-47620a6692c1"
+    }
+  ],
+  "handovers": [
+    {
+      "kind": "recheck-handover-list",
+      "v": 1,
+      "id": "HO-OLD-SHIFT-20260822",
+      "label": "8月22日接班清单（旧班移交）",
+      "shift": "8月21日白班 → 白班 8:00-20:00",
+      "at": "2026-08-22T07:50:00+08:00",
+      "device": {
+        "id": "dev-leader-a",
+        "name": "队长值班台（A机）",
+        "role": "leader"
+      },
+      "batch": {
+        "id": "BATCH-RC-20260822-01",
+        "label": "8月22日汛期风险复查同批（P1/P2/P3）",
+        "shift": "白班 8:00-20:00",
+        "createdAt": "2026-08-22T07:30:00+08:00",
+        "operator": "值班队长",
+        "itemCodes": [
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "segments": [
+        {
+          "id": "RIVER-BJ",
+          "name": "北江干流城区段",
+          "riskLevel": "高",
+          "defaultPriority": 1,
+          "pointCodes": [
+            "P1"
+          ],
+          "note": "关键堤防段，汛期加密至每 4 小时",
+          "priority": 1
+        },
+        {
+          "id": "RIVER-DH",
+          "name": "东湖支流",
+          "riskLevel": "高",
+          "defaultPriority": 2,
+          "pointCodes": [
+            "P2"
+          ],
+          "note": "东湖排涝站所在支流，排涝设备集中",
+          "priority": 2
+        },
+        {
+          "id": "RIVER-XC",
+          "name": "新城区排洪渠",
+          "riskLevel": "中",
+          "defaultPriority": 3,
+          "pointCodes": [
+            "P3"
+          ],
+          "note": "新建排洪渠与新建泵站，待完善责任人",
+          "priority": 3
+        }
+      ],
+      "catalog": [
+        {
+          "code": "P1",
+          "pointCode": "PT-BJ-01",
+          "name": "北江大桥下游左岸",
+          "segmentId": "RIVER-BJ",
+          "riskLevel": "高",
+          "defaultMember": "何涛",
+          "frequency": "每日（汛期每 4 小时）",
+          "hazardSources": [
+            {
+              "ref": "WARN-20260821-01",
+              "kind": "气象预警",
+              "title": "暴雨橙色预警（II级/严重）",
+              "detail": "2026-08-21 08:00 发布，影响城区、北江沿岸，预计降水 100-150mm/6h，已启动 III 级防汛响应。",
+              "basis": "橙色暴雨预警覆盖北江沿岸，关键点位须按最高频次开展风险复查。"
+            },
+            {
+              "ref": "PATROL-20260821-DRAFT",
+              "kind": "巡检记录",
+              "title": "北江大桥水位上涨观察（离线草稿）",
+              "detail": "何涛 2026-08-21 18:00 记录：水位上涨，需增加沙袋储备；点位备注“关键点位，汛期加密至每4小时”。",
+              "basis": "现场巡检记录到水位上涨与沙袋需求，构成 P1 复查的直接险情来源。"
+            }
+          ],
+          "member": "何涛"
+        },
+        {
+          "code": "P2",
+          "pointCode": "PT-DH-03",
+          "name": "东湖排涝站",
+          "segmentId": "RIVER-DH",
+          "riskLevel": "高",
+          "defaultMember": "陈水根",
+          "frequency": "每日两次",
+          "hazardSources": [
+            {
+              "ref": "DAMAGE-20260802-02",
+              "kind": "缺损登记",
+              "title": "潜水排污泵 PU-003 轴承损坏停机",
+              "detail": "IS150-125 单级离心泵（22kW）轴承损坏、已停用，缺损登记处理状态“维修估价中”。",
+              "basis": "排涝站主泵故障属高风险险情，必须复查备用泵与整条支流排涝能力。"
+            },
+            {
+              "ref": "PATROL-20260819-02",
+              "kind": "异常巡检",
+              "title": "东湖排涝站水泵停机（异常记录）",
+              "detail": "陈水根 2026-08-19 巡检：PU-003 水泵轴承异响、已停用，现场照片 5 张，状态 abnormal。",
+              "basis": "异常巡检确认设备停机，P2 被列为高风险复查点。"
+            }
+          ],
+          "member": "陈水根"
+        },
+        {
+          "code": "P3",
+          "pointCode": "PT-XC-05",
+          "name": "新城区泵站",
+          "segmentId": "RIVER-XC",
+          "riskLevel": "中",
+          "defaultMember": "周小军",
+          "frequency": "每周一次",
+          "hazardSources": [
+            {
+              "ref": "DRAFT-20260820-01",
+              "kind": "离线草稿",
+              "title": "新城区泵站装备检查结果（离线草稿）",
+              "detail": "2026-08-20 15:30 离线采集、待网络恢复同步；检查点位备注“新建点位，待分配责任人”。",
+              "basis": "新建点位首次汛期复查，需核实装备状态、排涝工况与责任人到位情况。"
+            }
+          ],
+          "member": "周小军"
+        }
+      ],
+      "taskCodes": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "receipts": [
+        {
+          "receiptId": "RCP-ARRANGE-BATCH-01",
+          "kind": "batch-arrange",
+          "at": "2026-08-22T07:30:00+08:00",
+          "deviceId": "dev-leader-a",
+          "operator": "值班队长",
+          "batchId": "BATCH-RC-20260822-01",
+          "label": "8月22日汛期风险复查同批（P1/P2/P3）",
+          "shift": "白班 8:00-20:00",
+          "items": [
+            {
+              "code": "P1",
+              "pointCode": "PT-BJ-01",
+              "name": "北江大桥下游左岸",
+              "segmentId": "RIVER-BJ",
+              "riskLevel": "高",
+              "member": "何涛",
+              "hazardSources": [
+                {
+                  "ref": "WARN-20260821-01",
+                  "kind": "气象预警",
+                  "title": "暴雨橙色预警（II级/严重）",
+                  "detail": "2026-08-21 08:00 发布，影响城区、北江沿岸，预计降水 100-150mm/6h，已启动 III 级防汛响应。",
+                  "basis": "橙色暴雨预警覆盖北江沿岸，关键点位须按最高频次开展风险复查。"
+                },
+                {
+                  "ref": "PATROL-20260821-DRAFT",
+                  "kind": "巡检记录",
+                  "title": "北江大桥水位上涨观察（离线草稿）",
+                  "detail": "何涛 2026-08-21 18:00 记录：水位上涨，需增加沙袋储备；点位备注“关键点位，汛期加密至每4小时”。",
+                  "basis": "现场巡检记录到水位上涨与沙袋需求，构成 P1 复查的直接险情来源。"
+                }
+              ]
+            },
+            {
+              "code": "P2",
+              "pointCode": "PT-DH-03",
+              "name": "东湖排涝站",
+              "segmentId": "RIVER-DH",
+              "riskLevel": "高",
+              "member": "陈水根",
+              "hazardSources": [
+                {
+                  "ref": "DAMAGE-20260802-02",
+                  "kind": "缺损登记",
+                  "title": "潜水排污泵 PU-003 轴承损坏停机",
+                  "detail": "IS150-125 单级离心泵（22kW）轴承损坏、已停用，缺损登记处理状态“维修估价中”。",
+                  "basis": "排涝站主泵故障属高风险险情，必须复查备用泵与整条支流排涝能力。"
+                },
+                {
+                  "ref": "PATROL-20260819-02",
+                  "kind": "异常巡检",
+                  "title": "东湖排涝站水泵停机（异常记录）",
+                  "detail": "陈水根 2026-08-19 巡检：PU-003 水泵轴承异响、已停用，现场照片 5 张，状态 abnormal。",
+                  "basis": "异常巡检确认设备停机，P2 被列为高风险复查点。"
+                }
+              ]
+            },
+            {
+              "code": "P3",
+              "pointCode": "PT-XC-05",
+              "name": "新城区泵站",
+              "segmentId": "RIVER-XC",
+              "riskLevel": "中",
+              "member": "周小军",
+              "hazardSources": [
+                {
+                  "ref": "DRAFT-20260820-01",
+                  "kind": "离线草稿",
+                  "title": "新城区泵站装备检查结果（离线草稿）",
+                  "detail": "2026-08-20 15:30 离线采集、待网络恢复同步；检查点位备注“新建点位，待分配责任人”。",
+                  "basis": "新建点位首次汛期复查，需核实装备状态、排涝工况与责任人到位情况。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "receiptId": "RCP-DISP-P1-BATCH-01",
+          "kind": "dispatch",
+          "at": "2026-08-22T07:35:00+08:00",
+          "deviceId": "dev-leader-a",
+          "operator": "值班队长",
+          "batchId": "BATCH-RC-20260822-01",
+          "taskCode": "P1",
+          "member": "何涛",
+          "mode": "batch"
+        },
+        {
+          "receiptId": "RCP-DISP-P2-BATCH-01",
+          "kind": "dispatch",
+          "at": "2026-08-22T07:35:00+08:00",
+          "deviceId": "dev-leader-a",
+          "operator": "值班队长",
+          "batchId": "BATCH-RC-20260822-01",
+          "taskCode": "P2",
+          "member": "陈水根",
+          "mode": "batch"
+        },
+        {
+          "receiptId": "RCP-DISP-P3-BATCH-01",
+          "kind": "dispatch",
+          "at": "2026-08-22T07:35:00+08:00",
+          "deviceId": "dev-leader-a",
+          "operator": "值班队长",
+          "batchId": "BATCH-RC-20260822-01",
+          "taskCode": "P3",
+          "member": "周小军",
+          "mode": "batch"
+        },
+        {
+          "receiptId": "RCP-CLAIM-P1-OLD-01",
+          "kind": "claim",
+          "at": "2026-08-21T15:20:00+08:00",
+          "deviceId": "dev-hetao-oldphone",
+          "operator": "何涛",
+          "batchId": "BATCH-RC-20260822-01",
+          "taskCode": "P1",
+          "member": "何涛",
+          "channel": "旧班领取确认"
+        },
+        {
+          "receiptId": "RCP-WALK-P1-OLD-01",
+          "kind": "walk",
+          "at": "2026-08-21T16:05:00+08:00",
+          "deviceId": "dev-hetao-oldphone",
+          "operator": "何涛",
+          "batchId": "BATCH-RC-20260822-01",
+          "taskCode": "P1",
+          "member": "何涛",
+          "findings": "北江大桥下游左岸水位较前日回落约0.3米；沙袋完好率97%，备用泵试机正常；堤身无管涌、无渗漏。",
+          "location": "113.50000,24.30000（±12 米）"
+        },
+        {
+          "receiptId": "RCP-ACCEPT-P1-OLD-01",
+          "kind": "accept",
+          "at": "2026-08-21T16:40:00+08:00",
+          "deviceId": "dev-leader-a",
+          "operator": "旧班值班长",
+          "batchId": "BATCH-RC-20260822-01",
+          "taskCode": "P1",
+          "by": "旧班值班长",
+          "shift": "8月21日白班",
+          "note": "P1 风险复查已按旧班核收：确认何涛到场走点，风险依据为暴雨橙色预警与北江水位上涨记录。"
+        }
+      ]
+    }
+  ],
+  "batchAcks": [
+    {
+      "receiptId": "RCP-BATCH-RESUB-BATCH-RC-20260822-01-dev-mxe9aos8-10c126dfe630-1",
+      "at": "2026-12-08T05:26:10.232Z",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机",
+      "batchId": "BATCH-RC-20260822-01",
+      "itemCodes": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "note": "两部手机重交同一批回执",
+      "resubmitOf": null
+    }
+  ],
+  "priorityHistory": [
+    {
+      "at": "2026-08-22T10:05:00+08:00",
+      "segmentId": "RIVER-DH",
+      "from": 2,
+      "to": 1,
+      "direction": "up",
+      "reason": "P2 高风险复查的领取确认据称已在另一部手机发出，队长机未收到响应；先上调东湖支流优先级并准备重拨核实。",
+      "receiptId": "RCP-PRIO-RIVER-DH-01",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长"
+    },
+    {
+      "at": "2026-12-08T05:26:09.230Z",
+      "segmentId": "RIVER-DH",
+      "from": 1,
+      "to": 2,
+      "direction": "down",
+      "reason": "队长根据领取响应情况调整河段复查优先级",
+      "receiptId": "RCP-PRIO-mxe9ap1q-36ff3f24a575",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机"
+    },
+    {
+      "at": "2026-12-08T05:26:09.584Z",
+      "segmentId": "RIVER-DH",
+      "from": 2,
+      "to": 1,
+      "direction": "up",
+      "reason": "队长根据领取响应情况调整河段复查优先级",
+      "receiptId": "RCP-PRIO-mxe9apbk-a5550366e624",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机"
+    }
+  ],
+  "handoverLogs": [
+    {
+      "id": "HO-OLD-SHIFT-20260822",
+      "label": "8月22日接班清单（旧班移交）",
+      "at": "2026-12-08T05:26:09.921Z",
+      "sourceAt": "2026-08-22T07:50:00+08:00",
+      "applied": [],
+      "duplicates": [
+        "RCP-ARRANGE-BATCH-01",
+        "RCP-DISP-P1-BATCH-01",
+        "RCP-DISP-P2-BATCH-01",
+        "RCP-DISP-P3-BATCH-01",
+        "RCP-CLAIM-P1-OLD-01",
+        "RCP-WALK-P1-OLD-01",
+        "RCP-ACCEPT-P1-OLD-01"
+      ],
+      "errors": [],
+      "preserved": [
+        "RCP-CLAIM-P1-OLD-01",
+        "RCP-WALK-P1-OLD-01",
+        "RCP-ACCEPT-P1-OLD-01"
+      ],
+      "lost": []
+    }
+  ],
+  "seq": {
+    "batchResubmit": 1
+  }
+}

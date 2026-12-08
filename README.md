@@ -76,3 +76,46 @@ npm run build
 ## 工作台使用
 
 移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+
+## 移动值班台 · 汛期风险复查分拨（/desk/recheck.html）
+
+在移动值班台首页（/desk/index.html）点击「风险复查分拨 · 按河段挑选点位」进入
+`/desk/recheck.html`，把队长逐个打电话的复查组织成「按河段挑选点位 → 分拨复查 → 双机回执核对」：
+
+- **按河段挑选点位**：内置北江干流城区段（P1/PT-BJ-01 北江大桥下游左岸·何涛）、
+  东湖支流（P2/PT-DH-03 东湖排涝站·陈水根，高风险）、新城区排洪渠（P3/PT-XC-05 新城区泵站·周小军）。
+  河段可上移/下移调整优先级并留痕；勾选点位后可「分拨选中（同批）」，每张点位卡也可
+  「独立发出该点」（P3 不必随整批）。
+- **点位三要素各自保留**：队员（可改派）、险情来源/风险依据（引用气象预警、异常巡检、
+  缺损登记、离线草稿等既有记录的编号与依据）、接班进度（待分拨 → 待接 → 预览未领 →
+  已领取 → 复查已提交 → 已核收，由回执链派生）。
+- **真领与预览严格区分**：「打开预览」只写 `preview` 事件，不产生领取、不转移复查责任、
+  不计入实际走点，后续办理提示「必须真领」；「确认领取（真领）」写 `claim` 回执后，
+  才出现现场复查填写与「提交复查回执（实际走点）」，责任归领取队员。
+- **接班清单恢复不冲确认**：「恢复接班清单」按回执 `receiptId` 幂等合并（不是整表覆盖），
+  P1 按旧班的领取/走点/核收确认在恢复旧清单后仍保留；恢复日志与快照分开存放。
+- **两部手机交换与重交**：每台手机有独立设备号；「导出本机回执包 / 导出接班清单」生成 JSON，
+  另一部手机用「导入回执包 / 清单」（文件或粘贴文本）合并。「重交同一批回执」生成批次回执；
+  P2 卡片上的「重交 P2 单点回执」导出该点领取回执。同一回执重复导入按 `receiptId` 去重。
+- **核对面板**：`reconcile()` 输出每点进度、实际走点人、复查责任归属与每点采用的风险依据，
+  以及队员走点汇总、回执台账和 8 项场景不变量；页面内嵌机器可读 JSON
+  （`#recheck-report`，`data-testid="recheck-report"`）。
+
+实现与测试：
+
+```text
+frontend/public/desk/recheck-core.js   框架无关领域核心（回执归约/合并/恢复/核对/存储工厂）
+frontend/public/desk/recheck.js        移动页面控制器（渲染与事件）
+frontend/public/desk/recheck.html      页面结构（data-testid 钩子齐全）
+frontend/public/desk/recheck.css       页面样式
+frontend/src/domain/recheck.ts         面向 src/domain 测试约定的再导出门面
+frontend/tests/recheck.test.ts         P1/P2/P3 双机场景的 vitest 规格（18 例）
+```
+
+页面数据键：`flood-control-patrol:recheck-desk:v1`（状态）、
+`flood-control-patrol:recheck-device:v1`（设备身份）、
+`flood-control-patrol:recheck-handover:v1`（最近接班清单快照）。
+页面暴露 `window.Recheck = { store, core }` 供自动化脚本调用；
+URL 支持 `?seed=scenario` 一键载入队长 A 机题述场景，
+`?device-id=...&device-name=...&role=member` 指定另一部手机身份。
+

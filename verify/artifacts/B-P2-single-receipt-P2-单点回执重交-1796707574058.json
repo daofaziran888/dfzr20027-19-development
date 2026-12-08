@@ -1,0 +1,24 @@
+{
+  "kind": "recheck-receipt-bundle",
+  "v": 1,
+  "exportedAt": "2026-12-08T05:26:14.054Z",
+  "device": {
+    "id": "dev-member-b",
+    "name": "陈水根手机（B机）",
+    "role": "member"
+  },
+  "note": "P2 单点回执重交",
+  "receipts": [
+    {
+      "receiptId": "RCP-CLAIM-mxe9asks-47620a6692c1",
+      "kind": "claim",
+      "at": "2026-12-08T05:26:13.804Z",
+      "deviceId": "dev-member-b",
+      "operator": "陈水根手机（B机）",
+      "batchId": "BATCH-RC-20260822-01",
+      "taskCode": "P2",
+      "member": "陈水根",
+      "channel": "确认领取"
+    }
+  ]
+}

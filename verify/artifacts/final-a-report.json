@@ -1,0 +1,438 @@
+{
+  "generatedAt": "2026-12-08T05:26:17.652Z",
+  "schemaVersion": 1,
+  "device": {
+    "id": "dev-leader-a",
+    "name": "队长值班台（A机）",
+    "role": "leader"
+  },
+  "batchId": "BATCH-RC-20260822-01",
+  "batchLabel": "8月22日汛期风险复查同批（P1/P2/P3）",
+  "batchShift": "白班 8:00-20:00",
+  "segmentOrder": [
+    {
+      "id": "RIVER-DH",
+      "name": "东湖支流",
+      "priority": 1,
+      "riskLevel": "高"
+    },
+    {
+      "id": "RIVER-BJ",
+      "name": "北江干流城区段",
+      "priority": 2,
+      "riskLevel": "高"
+    },
+    {
+      "id": "RIVER-XC",
+      "name": "新城区排洪渠",
+      "priority": 3,
+      "riskLevel": "中"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "highRisk": 2,
+    "walked": 1,
+    "claimed": 2,
+    "previewOnly": 0,
+    "waiting": 1,
+    "accepted": 1,
+    "unclaimed": 1
+  },
+  "points": [
+    {
+      "code": "P1",
+      "pointCode": "PT-BJ-01",
+      "name": "北江大桥下游左岸",
+      "segmentId": "RIVER-BJ",
+      "segment": "北江干流城区段",
+      "segmentPriority": 2,
+      "segmentRiskLevel": "高",
+      "riskLevel": "高",
+      "member": "何涛",
+      "progress": "已核收",
+      "claimState": "claimed",
+      "claimed": true,
+      "previewOnly": false,
+      "previewCount": 0,
+      "walked": true,
+      "accepted": true,
+      "walkedBy": "何涛",
+      "walkedAt": "2026-08-21T16:05:00+08:00",
+      "walkReceiptId": "RCP-WALK-P1-OLD-01",
+      "claimBy": "何涛",
+      "claimDevice": "dev-hetao-oldphone",
+      "claimAt": "2026-08-21T15:20:00+08:00",
+      "claimReceiptId": "RCP-CLAIM-P1-OLD-01",
+      "acceptedBy": "旧班值班长",
+      "acceptedShift": "8月21日白班",
+      "acceptedAt": "2026-08-21T16:40:00+08:00",
+      "acceptReceiptId": "RCP-ACCEPT-P1-OLD-01",
+      "responsibility": {
+        "holder": "何涛",
+        "side": "member",
+        "basis": "旧班核收闭环（核收回执 RCP-ACCEPT-P1-OLD-01，旧班值班长·8月21日白班）",
+        "receiptId": "RCP-ACCEPT-P1-OLD-01"
+      },
+      "followUp": {
+        "key": "closed",
+        "title": "已核收闭环",
+        "action": "归档接班记录，无需再办理；如险情依据更新可发起新一轮复查。",
+        "nextAction": null
+      },
+      "dispatchModes": [
+        "batch"
+      ],
+      "riskBasis": [
+        {
+          "ref": "WARN-20260821-01",
+          "kind": "气象预警",
+          "title": "暴雨橙色预警（II级/严重）",
+          "detail": "2026-08-21 08:00 发布，影响城区、北江沿岸，预计降水 100-150mm/6h，已启动 III 级防汛响应。",
+          "basis": "橙色暴雨预警覆盖北江沿岸，关键点位须按最高频次开展风险复查。",
+          "adopted": true
+        },
+        {
+          "ref": "PATROL-20260821-DRAFT",
+          "kind": "巡检记录",
+          "title": "北江大桥水位上涨观察（离线草稿）",
+          "detail": "何涛 2026-08-21 18:00 记录：水位上涨，需增加沙袋储备；点位备注“关键点位，汛期加密至每4小时”。",
+          "basis": "现场巡检记录到水位上涨与沙袋需求，构成 P1 复查的直接险情来源。",
+          "adopted": true
+        }
+      ]
+    },
+    {
+      "code": "P2",
+      "pointCode": "PT-DH-03",
+      "name": "东湖排涝站",
+      "segmentId": "RIVER-DH",
+      "segment": "东湖支流",
+      "segmentPriority": 1,
+      "segmentRiskLevel": "高",
+      "riskLevel": "高",
+      "member": "陈水根",
+      "progress": "已领取",
+      "claimState": "claimed",
+      "claimed": true,
+      "previewOnly": false,
+      "previewCount": 0,
+      "walked": false,
+      "accepted": false,
+      "walkedBy": null,
+      "walkedAt": null,
+      "walkReceiptId": null,
+      "claimBy": "陈水根",
+      "claimDevice": "dev-member-b",
+      "claimAt": "2026-12-08T05:26:13.804Z",
+      "claimReceiptId": "RCP-CLAIM-mxe9asks-47620a6692c1",
+      "acceptedBy": null,
+      "acceptedShift": "",
+      "acceptedAt": null,
+      "acceptReceiptId": null,
+      "responsibility": {
+        "holder": "陈水根",
+        "side": "member",
+        "basis": "真实领取确认 RCP-CLAIM-mxe9asks-47620a6692c1（dev-member-b · 2026-12-08T05:26:13.804Z），复查责任随真领转移",
+        "receiptId": "RCP-CLAIM-mxe9asks-47620a6692c1"
+      },
+      "followUp": {
+        "key": "do-recheck",
+        "title": "真领已确认 → 办理复查",
+        "action": "责任人 陈水根 须到场复查、填写观察并提交复查回执；高风险点优先办理。",
+        "nextAction": "walk"
+      },
+      "dispatchModes": [
+        "batch"
+      ],
+      "riskBasis": [
+        {
+          "ref": "DAMAGE-20260802-02",
+          "kind": "缺损登记",
+          "title": "潜水排污泵 PU-003 轴承损坏停机",
+          "detail": "IS150-125 单级离心泵（22kW）轴承损坏、已停用，缺损登记处理状态“维修估价中”。",
+          "basis": "排涝站主泵故障属高风险险情，必须复查备用泵与整条支流排涝能力。",
+          "adopted": true
+        },
+        {
+          "ref": "PATROL-20260819-02",
+          "kind": "异常巡检",
+          "title": "东湖排涝站水泵停机（异常记录）",
+          "detail": "陈水根 2026-08-19 巡检：PU-003 水泵轴承异响、已停用，现场照片 5 张，状态 abnormal。",
+          "basis": "异常巡检确认设备停机，P2 被列为高风险复查点。",
+          "adopted": true
+        }
+      ]
+    },
+    {
+      "code": "P3",
+      "pointCode": "PT-XC-05",
+      "name": "新城区泵站",
+      "segmentId": "RIVER-XC",
+      "segment": "新城区排洪渠",
+      "segmentPriority": 3,
+      "segmentRiskLevel": "中",
+      "riskLevel": "中",
+      "member": "周小军",
+      "progress": "待接",
+      "claimState": "waiting",
+      "claimed": false,
+      "previewOnly": false,
+      "previewCount": 0,
+      "walked": false,
+      "accepted": false,
+      "walkedBy": null,
+      "walkedAt": null,
+      "walkReceiptId": null,
+      "claimBy": null,
+      "claimDevice": null,
+      "claimAt": null,
+      "claimReceiptId": null,
+      "acceptedBy": null,
+      "acceptedShift": "",
+      "acceptedAt": null,
+      "acceptReceiptId": null,
+      "responsibility": {
+        "holder": "值班台（队长）",
+        "side": "leader",
+        "basis": "尚无领取确认，复查责任暂由值班台/队长保留并催接",
+        "receiptId": null
+      },
+      "followUp": {
+        "key": "waiting-claim",
+        "title": "已分拨，待队员接",
+        "action": "等待队员领取确认；长时间无响应时按河段优先级催办或重新分拨（P3 也可单点独立发出）。",
+        "nextAction": "claim"
+      },
+      "dispatchModes": [
+        "batch"
+      ],
+      "riskBasis": [
+        {
+          "ref": "DRAFT-20260820-01",
+          "kind": "离线草稿",
+          "title": "新城区泵站装备检查结果（离线草稿）",
+          "detail": "2026-08-20 15:30 离线采集、待网络恢复同步；检查点位备注“新建点位，待分配责任人”。",
+          "basis": "新建点位首次汛期复查，需核实装备状态、排涝工况与责任人到位情况。",
+          "adopted": true
+        }
+      ]
+    }
+  ],
+  "members": [
+    {
+      "member": "何涛",
+      "assigned": [
+        "P1"
+      ],
+      "claimed": [
+        "P1"
+      ],
+      "walked": [
+        "P1"
+      ],
+      "accepted": [
+        "P1"
+      ],
+      "devices": [
+        "dev-hetao-oldphone"
+      ],
+      "walkedPoints": [
+        "P1"
+      ],
+      "claimedPoints": [
+        "P1"
+      ]
+    },
+    {
+      "member": "陈水根",
+      "assigned": [
+        "P2"
+      ],
+      "claimed": [
+        "P2"
+      ],
+      "walked": [],
+      "accepted": [],
+      "devices": [
+        "dev-member-b"
+      ],
+      "walkedPoints": [],
+      "claimedPoints": [
+        "P2"
+      ]
+    },
+    {
+      "member": "周小军",
+      "assigned": [
+        "P3"
+      ],
+      "claimed": [],
+      "walked": [],
+      "accepted": [],
+      "devices": [],
+      "walkedPoints": [],
+      "claimedPoints": []
+    }
+  ],
+  "ledger": [
+    {
+      "receiptId": "RCP-CLAIM-P1-OLD-01",
+      "kind": "claim",
+      "at": "2026-08-21T15:20:00+08:00",
+      "deviceId": "dev-hetao-oldphone",
+      "operator": "何涛",
+      "taskCode": "P1",
+      "member": "何涛"
+    },
+    {
+      "receiptId": "RCP-WALK-P1-OLD-01",
+      "kind": "walk",
+      "at": "2026-08-21T16:05:00+08:00",
+      "deviceId": "dev-hetao-oldphone",
+      "operator": "何涛",
+      "taskCode": "P1",
+      "member": "何涛"
+    },
+    {
+      "receiptId": "RCP-ACCEPT-P1-OLD-01",
+      "kind": "accept",
+      "at": "2026-08-21T16:40:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "旧班值班长",
+      "taskCode": "P1",
+      "member": ""
+    },
+    {
+      "receiptId": "RCP-ARRANGE-BATCH-01",
+      "kind": "batch-arrange",
+      "at": "2026-08-22T07:30:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "taskCode": "P1+P2+P3",
+      "member": ""
+    },
+    {
+      "receiptId": "RCP-DISP-P1-BATCH-01",
+      "kind": "dispatch",
+      "at": "2026-08-22T07:35:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "taskCode": "P1",
+      "member": "何涛"
+    },
+    {
+      "receiptId": "RCP-DISP-P2-BATCH-01",
+      "kind": "dispatch",
+      "at": "2026-08-22T07:35:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "taskCode": "P2",
+      "member": "陈水根"
+    },
+    {
+      "receiptId": "RCP-DISP-P3-BATCH-01",
+      "kind": "dispatch",
+      "at": "2026-08-22T07:35:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "taskCode": "P3",
+      "member": "周小军"
+    },
+    {
+      "receiptId": "RCP-PRIO-RIVER-DH-01",
+      "kind": "priority-change",
+      "at": "2026-08-22T10:05:00+08:00",
+      "deviceId": "dev-leader-a",
+      "operator": "值班队长",
+      "taskCode": "",
+      "member": ""
+    },
+    {
+      "receiptId": "RCP-PRIO-mxe9ap1q-36ff3f24a575",
+      "kind": "priority-change",
+      "at": "2026-12-08T05:26:09.230Z",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机",
+      "taskCode": "",
+      "member": ""
+    },
+    {
+      "receiptId": "RCP-PRIO-mxe9apbk-a5550366e624",
+      "kind": "priority-change",
+      "at": "2026-12-08T05:26:09.584Z",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机",
+      "taskCode": "",
+      "member": ""
+    },
+    {
+      "receiptId": "RCP-BATCH-RESUB-BATCH-RC-20260822-01-dev-mxe9aos8-10c126dfe630-1",
+      "kind": "batch-receipt",
+      "at": "2026-12-08T05:26:10.232Z",
+      "deviceId": "dev-mxe9aos8-10c126dfe630",
+      "operator": "本机值班手机",
+      "taskCode": "BATCH-RC-20260822-01",
+      "member": ""
+    },
+    {
+      "receiptId": "RCP-CLAIM-mxe9asks-47620a6692c1",
+      "kind": "claim",
+      "at": "2026-12-08T05:26:13.804Z",
+      "deviceId": "dev-member-b",
+      "operator": "陈水根手机（B机）",
+      "taskCode": "P2",
+      "member": "陈水根"
+    }
+  ],
+  "checks": [
+    {
+      "id": "p1-confirmation-preserved",
+      "label": "接班清单恢复后，P1 旧班核收确认不被冲掉",
+      "pass": true,
+      "detail": "P1 当前进度「已核收」，核收回执 RCP-ACCEPT-P1-OLD-01（旧班值班长·8月21日白班）仍在账"
+    },
+    {
+      "id": "p1-walked-by-member",
+      "label": "P1 队员何涛实际走点复查并经旧班核收",
+      "pass": true,
+      "detail": "走点人 何涛，走点回执 RCP-WALK-P1-OLD-01"
+    },
+    {
+      "id": "p2-real-claim",
+      "label": "P2 高风险复查存在另一部手机的真实领取确认，责任归陈水根",
+      "pass": true,
+      "detail": "领取人 陈水根，回执 RCP-CLAIM-mxe9asks-47620a6692c1，设备 dev-member-b"
+    },
+    {
+      "id": "p2-preview-different",
+      "label": "P2 仅打开预览与真领的后续办理不同（预览不转移责任、不计走点）",
+      "pass": true,
+      "detail": "当前 P2 形态为「claimed」；引擎对 preview 与 claim 分别派生 followUp"
+    },
+    {
+      "id": "p3-independent-dispatch",
+      "label": "P3 可不经整批独立发出，且仍处于待接",
+      "pass": true,
+      "detail": "P3 分拨方式：batch；进度「待接」；责任方 值班台（队长）"
+    },
+    {
+      "id": "risk-basis-retained",
+      "label": "每点保留各自采用的险情来源与风险依据，优先级调整不覆盖依据",
+      "pass": true,
+      "detail": "P1:WARN-20260821-01+PATROL-20260821-DRAFT；P2:DAMAGE-20260802-02+PATROL-20260819-02；P3:DRAFT-20260820-01"
+    },
+    {
+      "id": "priority-adjustment-kept",
+      "label": "队长调整的河段优先级在核对结果中保留",
+      "pass": true,
+      "detail": "RIVER-DH 2→1；RIVER-DH 1→2；RIVER-DH 2→1"
+    },
+    {
+      "id": "receipt-idempotent",
+      "label": "同一回执重交/重复导入按 receiptId 幂等，不重复冲账",
+      "pass": true,
+      "detail": "applyReceipt 对已存在 receiptId 返回 duplicate；applyBundle 汇总 duplicates"
+    }
+  ]
+}
